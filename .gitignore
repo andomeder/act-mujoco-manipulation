@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.tox/
+
+# Logs
+logs/
+*.log
+wandb/
+
+# Outputs (keep structure, ignore content)
+outputs/*/
+!outputs/.gitkeep
+
+# Environment
+.env
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+.directory
+
+# MuJoCo
+.mujoco/
+
+# Hydra
+.hydra/
+outputs/.hydra/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data (datasets should be collected fresh for each training run)
+datasets/
+
+# Split frames
+/frame_*.png
