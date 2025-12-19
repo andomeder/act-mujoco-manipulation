@@ -1,0 +1,3 @@
+# AMD ROCm specific packages
+torch-rocm>=2.0.0
+torchvision-rocm>=0.15.0

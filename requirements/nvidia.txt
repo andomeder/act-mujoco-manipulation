@@ -1,0 +1,3 @@
+# NVIDIA CUDA specific packages
+nvidia-ml-py>=12.535.0
+cupy-cuda12x>=12.0.0

@@ -1,0 +1,11 @@
+# Development dependencies
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-xdist>=3.3.0
+black>=23.7.0
+ruff>=0.0.280
+pre-commit>=3.3.0
+isort>=5.12.0
+mypy>=1.5.0
+jupyterlab>=4.0.0
+ipywidgets>=8.0.0
