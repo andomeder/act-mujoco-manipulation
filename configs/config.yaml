@@ -1,0 +1,42 @@
+defaults:
+  - policy: act
+  - _self_
+
+# Experiment
+experiment_name: "act-pick-and-place"
+seed: 42
+output_dir: "outputs/${experiment_name}"
+
+# Dataset
+dataset:
+  name: "pick-and-place" # Will look in datasets/pick-and-place/
+  repo_id: "local/pick-and-place"
+  # subsample: 10        # Every 10th frame
+
+# Training
+training:
+  num_epochs: 100
+  batch_size: 176
+  num_workers: 8 #4
+  lr: 1.0e-5
+  weight_decay: 1.0e-4
+  kl_weight: 10.0
+  grad_clip: 10.0
+  log_freq: 10
+  save_freq: 20 # 200
+
+# Evaluation
+eval:
+  num_episodes: 10
+  save_videos: true
+  video_fps: 30
+
+# Weights & Biases
+wandb:
+  enable: true
+  project: "act-manipulation"
+
+# Hydra
+hydra:
+  run:
+    dir: ${output_dir}/${now:%Y-%m-%d}/${now:%H-%M-%S}

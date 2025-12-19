@@ -1,0 +1,20 @@
+# ACT Policy Configuration
+
+# Input/Output dimensions
+state_dim: 15  # qpos(7) + qvel(7) + gripper(1)
+action_dim: 8  # 7 arm joints + gripper
+
+# Action chunking
+chunk_size: 100  # Predict 100 future actions
+
+# Architecture
+hidden_dim: 512
+latent_dim: 32
+num_encoder_layers: 4
+num_decoder_layers: 7
+nheads: 8
+dim_feedforward: 3200
+dropout: 0.1
+
+# Vision encoder
+use_pretrained_vision: true  # Use ImageNet pretrained ResNet-18
