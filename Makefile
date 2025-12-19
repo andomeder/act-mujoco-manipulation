@@ -72,19 +72,27 @@ eval: ## Evaluate trained policy
 
 format: ## Format code with black and ruff
 	@printf "${BLUE}Formatting code...${NC}\n"
-	@black src/ || true
-	@ruff check src/ --fix || true
+	@black src/ tests/
+	@ruff check src/ tests/ --fix
 	@printf "${GREEN}✓ Code formatted${NC}\n"
 
-lint: ## Lint code
+lint: ## Lint code with ruff
 	@printf "${BLUE}Linting code...${NC}\n"
-	@ruff check src/ || true
-	@black --check src/ || true
+	@ruff check src/ tests/
+	@black --check src/ tests/
 
 test: ## Run tests
 	@printf "${BLUE}Running tests...${NC}\n"
-	@pytest tests/ -v --cov=src --cov-report=html --cov-report=term || true
+	@pytest tests/ -v --cov=src --cov-report=html --cov-report=term
 	@printf "${GREEN}✓ Tests completed${NC}\n"
+
+pre-commit: ## Run all pre-commit hooks
+	@printf "${BLUE}Running pre-commit hooks...${NC}\n"
+	@pre-commit run --all-files
+	@printf "${GREEN}✓ Pre-commit checks passed${NC}\n"
+
+check: format test ## Format code and run tests (pre-commit prep)
+	@printf "${GREEN}✓ All checks passed - ready to commit${NC}\n"
 
 # =============================================================================
 # UTILITIES
